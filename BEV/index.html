@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#3b82f6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="BEVS" />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Apple Touch Icons -->
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/icons/icon-192x192.png"
+    />
+
+    <!-- Meta tags for SEO and social sharing -->
+    <meta
+      name="description"
+      content="SDD UBIDS Biometric Examination Verification System - Secure biometric verification for academic examinations"
+    />
+    <meta
+      name="keywords"
+      content="biometric, examination, verification, academic, security, face recognition"
+    />
+    <meta name="author" content="SDD UBIDS" />
+
+    <!-- Open Graph tags -->
+    <meta property="og:title" content="SDD UBIDS BEVS" />
+    <meta
+      property="og:description"
+      content="Secure biometric verification for academic examinations"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/icons/icon-512x512.png" />
+
+    <!-- Performance optimizations -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+
+    <title>SDD UBIDS BEVS - Biometric Examination Verification System</title>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.tsx"></script>
+
+    <!-- PWA Installation prompt and service worker registration -->
+    <script>
+      // Register service worker
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("/sw.js")
+            .then((registration) => {
+              console.log("SW registered: ", registration);
+            })
+            .catch((registrationError) => {
+              console.log("SW registration failed: ", registrationError);
+            });
+        });
+      }
+
+      // PWA install prompt
+      let deferredPrompt;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        // Show install button or notification
+        const installBanner = document.createElement("div");
+        installBanner.style.cssText = `
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          background: #3b82f6;
+          color: white;
+          padding: 10px;
+          text-align: center;
+          z-index: 9999;
+          font-size: 14px;
+        `;
+        installBanner.innerHTML = `
+          📱 Install BEVS app for better experience
+          <button onclick="installApp()" style="margin-left: 10px; padding: 5px 10px; background: white; color: #3b82f6; border: none; border-radius: 4px; cursor: pointer;">Install</button>
+          <button onclick="this.parentElement.remove()" style="margin-left: 5px; padding: 5px 10px; background: transparent; color: white; border: 1px solid white; border-radius: 4px; cursor: pointer;">Later</button>
+        `;
+        document.body.appendChild(installBanner);
+      });
+
+      function installApp() {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then((choiceResult) => {
+            if (choiceResult.outcome === "accepted") {
+              console.log("User accepted the install prompt");
+            }
+            deferredPrompt = null;
+          });
+        }
+      }
+    </script>
+  </body>
+</html>

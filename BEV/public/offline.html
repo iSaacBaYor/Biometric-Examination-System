@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline - BEVS</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 500px;
+        padding: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 20px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+      }
+
+      h1 {
+        font-size: 28px;
+        margin-bottom: 16px;
+        font-weight: 600;
+      }
+
+      p {
+        font-size: 18px;
+        line-height: 1.6;
+        margin-bottom: 30px;
+        opacity: 0.9;
+      }
+
+      .features {
+        text-align: left;
+        margin-bottom: 30px;
+      }
+
+      .feature {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+        font-size: 16px;
+      }
+
+      .feature-icon {
+        width: 20px;
+        height: 20px;
+        margin-right: 12px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+      }
+
+      .retry-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        padding: 12px 32px;
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-block;
+        text-decoration: none;
+      }
+
+      .retry-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: rgba(255, 255, 255, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .connection-status {
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 10px;
+        font-size: 14px;
+        display: none;
+      }
+
+      .connection-status.online {
+        background: rgba(16, 185, 129, 0.2);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        display: block;
+      }
+
+      .connection-status.offline {
+        background: rgba(239, 68, 68, 0.2);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        display: block;
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 30px 20px;
+        }
+
+        h1 {
+          font-size: 24px;
+        }
+
+        p {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="icon">📶</div>
+      <h1>You're Offline</h1>
+      <p>
+        Don't worry! Some features of BEVS are still available while you're
+        offline.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">👤</div>
+          View your profile information
+        </div>
+        <div class="feature">
+          <div class="feature-icon">📅</div>
+          Check cached exam schedules
+        </div>
+        <div class="feature">
+          <div class="feature-icon">📊</div>
+          Review previous verification results
+        </div>
+        <div class="feature">
+          <div class="feature-icon">💾</div>
+          Data will sync when you're back online
+        </div>
+      </div>
+
+      <button class="retry-btn" onclick="retryConnection()">Try Again</button>
+
+      <div id="connection-status" class="connection-status">
+        Checking connection...
+      </div>
+    </div>
+
+    <script>
+      function retryConnection() {
+        if (navigator.onLine) {
+          window.location.reload();
+        } else {
+          updateConnectionStatus();
+        }
+      }
+
+      function updateConnectionStatus() {
+        const statusEl = document.getElementById("connection-status");
+
+        if (navigator.onLine) {
+          statusEl.textContent =
+            '✅ You\'re back online! Click "Try Again" to reload.';
+          statusEl.className = "connection-status online";
+        } else {
+          statusEl.textContent =
+            "❌ Still offline. Check your internet connection.";
+          statusEl.className = "connection-status offline";
+        }
+      }
+
+      // Listen for online/offline events
+      window.addEventListener("online", updateConnectionStatus);
+      window.addEventListener("offline", updateConnectionStatus);
+
+      // Initial status check
+      updateConnectionStatus();
+
+      // Auto-reload when back online
+      window.addEventListener("online", () => {
+        setTimeout(() => {
+          window.location.reload();
+        }, 2000);
+      });
+    </script>
+  </body>
+</html>
